@@ -15,7 +15,7 @@
 
 ## 失敗經驗
 
-無。
+- 在 session 中途新增 `.claude/settings.json`，Stop hook 於同一 session 即生效，但 SessionStart 已錯過、沒有基線。此時改以 HEAD 為基線，已 commit 的紀錄不會被看見，最終回覆的決策用語因而觸發一次多餘提醒。
 
 ## 技術決策
 
