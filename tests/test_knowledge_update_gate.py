@@ -1,6 +1,7 @@
 """Runs the hook command from settings.json against throwaway repositories."""
 import json
 import os
+import re
 import subprocess
 import tempfile
 import unittest
@@ -9,8 +10,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 HOOKS = json.loads((REPO / ".claude/settings.json").read_text())["hooks"]
 KU = "docs/ai/knowledge-updates"
-SECTIONS = ("新發現", "成功方法", "失敗經驗", "技術決策", "驗證結果", "後續改善")
-RECORD = "# r\n" + "".join(f"\n## {s}\n\n無\n" for s in SECTIONS)
+TEMPLATE = (REPO / KU / "TEMPLATE.md").read_text(encoding="utf-8")
+# Filling the shipped template must satisfy the hook.
+RECORD = re.sub(r"^(- .*:)$", r"\1 N/A", TEMPLATE, flags=re.M)
+RECORD = re.sub(r"^(## \d.*)$", r"\1\n\n無", RECORD, flags=re.M)
 BIG = "".join(f"x{i} = {i}\n" for i in range(60))
 
 
@@ -100,10 +103,11 @@ class GateTest(unittest.TestCase):
         result = self.stop("Knowledge-Update: done - docs/x.md")
         self.assertBlocked(result)
         self.assertIn("no new or changed record", result["reason"])
-        self.write(f"{KU}/2027-01-01-x.md", RECORD.replace("無", "", 1))
+        self.write(f"{KU}/2027-01-01-x.md", TEMPLATE)
         result = self.stop(active=True)
         self.assertBlocked(result)
-        self.assertIn("新發現", result["reason"])
+        for name in ("RDD Version", "Research Findings", "Next Actions"):
+            self.assertIn(name, result["reason"])
 
     def test_external_record(self):
         self.write("feature.py", BIG)

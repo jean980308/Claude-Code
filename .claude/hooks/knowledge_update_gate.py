@@ -23,7 +23,12 @@ from pathlib import Path
 
 KU_DIR = "docs/ai/knowledge-updates"
 NOT_RECORDS = {"README.md", "TEMPLATE.md"}
-SECTIONS = ("新發現", "成功方法", "失敗經驗", "技術決策", "驗證結果", "後續改善")
+METADATA = ("Task ID", "Date", "AI Platform", "Project", "RDD Version", "Status")
+SECTIONS = ("Research Findings", "Verified Design Patterns",
+            "Technical Decisions", "Failed Approaches", "Testing Results",
+            "New Knowledge", "Corrected Knowledge", "Unverified Hypotheses",
+            "References & Evidence", "Protocol Improvement Proposals",
+            "Next Actions")
 
 MAX_BLOCKS = 2         # reminders per piece of unsettled work
 MIN_CODE_LINES = 40    # added + deleted, non-document files
@@ -135,8 +140,10 @@ def record_problem(root, path):
         for name in SECTIONS:
             if name in head:
                 bodies[name] = re.sub(r"<!--.*?-->", "", body, flags=re.S).strip()
-    bad = [name for name in SECTIONS if not bodies.get(name)]
-    return f"{path}: missing or empty section(s): {', '.join(bad)}" if bad else None
+    bad = [name for name in METADATA if not re.search(
+        rf"^- {re.escape(name)}:[ \t]*\S", text, re.M)]
+    bad += [name for name in SECTIONS if not bodies.get(name)]
+    return f"{path}: missing or empty: {', '.join(bad)}" if bad else None
 
 
 def kb_problem(root):

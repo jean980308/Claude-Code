@@ -1,18 +1,34 @@
-# <標題>
+# Knowledge Update
 
-- 日期：YYYY-MM-DD
-- 範圍：<模組／主題>
+<!-- Every field and section needs content; write N/A or 無 when there is none. -->
 
-<!-- 六個章節都要有內容；沒有就寫「無」。 -->
+## Metadata
 
-## 新發現
+- Task ID:
+- Date:
+- AI Platform:
+- Project:
+- RDD Version:
+- Status:
 
-## 成功方法
+## 1. Research Findings
 
-## 失敗經驗
+## 2. Verified Design Patterns
 
-## 技術決策
+## 3. Technical Decisions
 
-## 驗證結果
+## 4. Failed Approaches
 
-## 後續改善
+## 5. Testing Results
+
+## 6. New Knowledge
+
+## 7. Corrected Knowledge
+
+## 8. Unverified Hypotheses
+
+## 9. References & Evidence
+
+## 10. Protocol Improvement Proposals
+
+## 11. Next Actions
